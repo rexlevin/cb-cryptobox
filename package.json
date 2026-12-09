@@ -1,0 +1,79 @@
+{
+    "name": "cb-cryptobox",
+    "displayName": "CryptBox",
+    "id": "com.github.rexlevin.cb-cryptobox",
+    "private": true,
+    "version": "0.1.0",
+    "description": "CryptBox - 编解码与加解密流水线工具",
+    "author": "rexlevin",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/rexlevin/cb-cryptobox",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/rexlevin/cb-cryptobox.git"
+    },
+    "bugs": {
+        "url": "https://github.com/rexlevin/cb-cryptobox/issues"
+    },
+    "main": "main.js",
+    "logo": "logo.png",
+    "keywords": [
+        "codec",
+        "encode",
+        "decode",
+        "crypto",
+        "pipeline",
+        "utility"
+    ],
+    "scripts": {
+        "dev": "vite --port 5190",
+        "build": "vite build",
+        "preview": "vite preview --port 5190",
+        "dist": "electron-builder --dir",
+        "start": "cross-env NODE_ENV=development electron -r ../canbox-core/injection.js . --app-id=cb-cryptobox --no-sandbox",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@vicons/carbon": "^0.13.0",
+        "crypto-js": "^4.2.0",
+        "naive-ui": "^2.44.1",
+        "pinia": "^3.0.3",
+        "vue": "^3.5.17",
+        "vue-i18n": "^11.2.8"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^6.0.0",
+        "cross-env": "^10.1.0",
+        "electron": "42.5.1",
+        "electron-builder": "^26.0.12",
+        "vite": "^7.0.0",
+        "vitest": "^3.2.4"
+    },
+    "build": {
+        "appId": "com.github.rexlevin.cb-cryptobox",
+        "directories": {
+            "output": "dist"
+        },
+        "files": [
+            "main.js",
+            "preload.js",
+            "lib/**/*",
+            "build/**/*",
+            "package.json",
+            "logo.png",
+            "icons/**/*"
+        ],
+        "linux": {
+            "target": [
+                "dir"
+            ],
+            "icon": "icons/256.png"
+        },
+        "win": {
+            "target": [
+                "dir"
+            ],
+            "icon": "icons/256.png"
+        }
+    }
+}

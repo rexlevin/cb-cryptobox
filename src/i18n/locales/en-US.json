@@ -1,0 +1,93 @@
+{
+    "tab": {
+        "defaultTitle": "Tab {n}",
+        "new": "New Tab",
+        "close": "Close Tab"
+    },
+    "pipeline": {
+        "input": "Input",
+        "output": "Output",
+        "addStep": "Add Step",
+        "recomputeAll": "Recompute All",
+        "empty": "Click Add Step to build a pipeline",
+        "copy": "Copy",
+        "paste": "Paste",
+        "clear": "Clear",
+        "up": "Move Up",
+        "down": "Move Down",
+        "remove": "Remove",
+        "stale": "Stale",
+        "truncated": "Too large to restore",
+        "display": "Display Encoding",
+        "bytes": "{n} bytes"
+    },
+    "status": {
+        "steps": "{n} steps",
+        "errors": "{n} errors",
+        "zoom": "Zoom {n}%"
+    },
+    "settings": {
+        "title": "Settings",
+        "language": "Language",
+        "theme": "Theme",
+        "themeLight": "Light",
+        "themeDark": "Dark",
+        "themeSystem": "System",
+        "saveSecrets": "Save Secrets",
+        "saveSecretsHint": "When disabled, secrets stay in this session and are not written to local storage",
+        "shortcuts": "Shortcuts",
+        "about": "About",
+        "version": "Version"
+    },
+    "shortcuts": {
+        "newTab": "New tab",
+        "closeTab": "Close current tab",
+        "nextTab": "Next tab",
+        "prevTab": "Previous tab",
+        "openOpPicker": "Open operation picker",
+        "recomputeAll": "Recompute all",
+        "copyOutput": "Copy output",
+        "openSettings": "Open settings",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "zoomReset": "Reset zoom",
+        "exit": "Exit"
+    },
+    "picker": {
+        "title": "Add Step",
+        "placeholder": "Search operations",
+        "noResult": "No matching operations"
+    },
+    "common": {
+        "copySuccess": "Copied",
+        "pasteEmpty": "Clipboard has no text"
+    },
+    "errors": {
+        "coreMissing": "canbox-core is not loaded; changes will not be saved locally",
+        "inputTooLarge": "Input exceeds 1MB and was not applied",
+        "invalidBase64": "Invalid Base64 content",
+        "invalidHex": "Invalid Hex content",
+        "unknownEncoding": "Unknown encoding",
+        "notReversible": "This operation is not reversible",
+        "invalidUnicode": "Invalid Unicode escape",
+        "invalidUrl": "Invalid URL content",
+        "noKey": "Enter a key",
+        "aesKeyLength": "AES key must be 16, 24, or 32 bytes",
+        "desKeyLength": "DES key must be 8 bytes",
+        "tripledesKeyLength": "3DES key must be 24 bytes",
+        "ivLength": "IV length does not match the selected mode",
+        "noPaddingLength": "Input length must be a multiple of the block size when NoPadding is selected",
+        "unknownAlgorithm": "Unknown algorithm",
+        "invalidJson": "Invalid JSON content",
+        "invalidTimestamp": "Invalid timestamp format",
+        "invalidDate": "Invalid date format",
+        "invalidRegex": "Invalid regular expression",
+        "unknownOp": "Unknown operation",
+        "duplicateOp": "Duplicate operation id",
+        "workerFailed": "Operation worker failed",
+        "webcryptoUnavailable": "Web Crypto is not available in this runtime",
+        "gcmAuthFailed": "GCM authentication failed; key or IV is incorrect",
+        "cryptoFailed": "Decryption failed; key, IV, padding, or ciphertext is incorrect",
+        "unknown": "Unknown error"
+    }
+}

@@ -1,0 +1,93 @@
+{
+    "tab": {
+        "defaultTitle": "标签 {n}",
+        "new": "新建标签",
+        "close": "关闭标签"
+    },
+    "pipeline": {
+        "input": "输入",
+        "output": "输出",
+        "addStep": "添加步骤",
+        "recomputeAll": "从头重算",
+        "empty": "点击「添加步骤」开始编排",
+        "copy": "复制",
+        "paste": "粘贴",
+        "clear": "清空",
+        "up": "上移",
+        "down": "下移",
+        "remove": "删除",
+        "stale": "已断开",
+        "truncated": "内容过大，未恢复",
+        "display": "显示编码",
+        "bytes": "{n} 字节"
+    },
+    "status": {
+        "steps": "{n} 个步骤",
+        "errors": "{n} 个错误",
+        "zoom": "缩放 {n}%"
+    },
+    "settings": {
+        "title": "设置",
+        "language": "语言",
+        "theme": "主题",
+        "themeLight": "浅色",
+        "themeDark": "深色",
+        "themeSystem": "跟随系统",
+        "saveSecrets": "保存密钥",
+        "saveSecretsHint": "关闭后，密钥只保留在当前会话，不写入本地存储",
+        "shortcuts": "快捷键",
+        "about": "关于",
+        "version": "版本"
+    },
+    "shortcuts": {
+        "newTab": "新建标签",
+        "closeTab": "关闭当前标签",
+        "nextTab": "下一个标签",
+        "prevTab": "上一个标签",
+        "openOpPicker": "打开算子选择器",
+        "recomputeAll": "从头重算",
+        "copyOutput": "复制输出",
+        "openSettings": "打开设置",
+        "zoomIn": "放大界面",
+        "zoomOut": "缩小界面",
+        "zoomReset": "重置缩放",
+        "exit": "退出"
+    },
+    "picker": {
+        "title": "添加步骤",
+        "placeholder": "搜索算子",
+        "noResult": "没有匹配的算子"
+    },
+    "common": {
+        "copySuccess": "已复制",
+        "pasteEmpty": "剪贴板没有文本"
+    },
+    "errors": {
+        "coreMissing": "canbox-core 未加载，当前修改不会写入本地存储",
+        "inputTooLarge": "输入超过 1MB，未执行",
+        "invalidBase64": "Base64 内容无效",
+        "invalidHex": "Hex 内容无效",
+        "unknownEncoding": "未知编码",
+        "notReversible": "该算子不可逆",
+        "invalidUnicode": "Unicode 转义无效",
+        "invalidUrl": "URL 内容无效",
+        "noKey": "请填写密钥",
+        "aesKeyLength": "AES 密钥必须为 16、24 或 32 字节",
+        "desKeyLength": "DES 密钥必须为 8 字节",
+        "tripledesKeyLength": "3DES 密钥必须为 24 字节",
+        "ivLength": "IV 长度不符合当前模式要求",
+        "noPaddingLength": "NoPadding 模式下输入长度必须是块大小的整数倍",
+        "unknownAlgorithm": "未知算法",
+        "invalidJson": "JSON 内容无效",
+        "invalidTimestamp": "时间戳格式无效",
+        "invalidDate": "日期格式无效",
+        "invalidRegex": "正则表达式无效",
+        "unknownOp": "未知算子",
+        "duplicateOp": "算子 id 重复",
+        "workerFailed": "算子执行线程失败",
+        "webcryptoUnavailable": "当前运行环境不支持 Web Crypto",
+        "gcmAuthFailed": "GCM 认证失败，密钥或 IV 不正确",
+        "cryptoFailed": "解密失败，密钥、IV、填充或密文不正确",
+        "unknown": "未知错误"
+    }
+}
