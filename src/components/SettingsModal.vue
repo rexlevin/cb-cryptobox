@@ -74,7 +74,7 @@ const version = window.api.getVersion();
             </div>
             <div class="settings-section-title">{{ t('settings.about') }}</div>
             <div class="settings-row">
-                <span class="settings-label">CryptBox</span>
+                <span class="settings-label">Cryptobox</span>
                 <span>{{ t('settings.version') }} {{ version }}</span>
             </div>
         </div>

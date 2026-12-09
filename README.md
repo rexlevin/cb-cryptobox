@@ -1,4 +1,4 @@
-# CryptBox
+# Cryptobox
 
 A local codec and crypto pipeline app for the Canbox platform.
 
