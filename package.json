@@ -3,7 +3,7 @@
     "displayName": "Cryptobox",
     "id": "com.github.rexlevin.cb-cryptobox",
     "private": true,
-    "version": "0.1.0",
+    "version": "0.0.1",
     "description": "Cryptobox - 编解码与加解密流水线工具",
     "author": "rexlevin",
     "license": "Apache-2.0",
