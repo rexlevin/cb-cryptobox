@@ -126,6 +126,16 @@ function registerShortcuts() {
             sendAction(input.shift ? 'prevTab' : 'nextTab');
             return;
         }
+        if (code === 'PageDown') {
+            event.preventDefault();
+            sendAction(input.shift ? 'moveTabNext' : 'nextTab');
+            return;
+        }
+        if (code === 'PageUp') {
+            event.preventDefault();
+            sendAction(input.shift ? 'moveTabPrev' : 'prevTab');
+            return;
+        }
         if (code === 'KeyK') {
             event.preventDefault();
             sendAction('openOpPicker');
