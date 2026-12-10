@@ -11,8 +11,8 @@ import {
 
 describe('bytes', () => {
     it('Base64 往返', () => {
-        const input = utf8Encode('你好, Cryptobox');
-        expect(utf8Decode(base64ToBytes(bytesToBase64(input)))).toBe('你好, Cryptobox');
+        const input = utf8Encode('你好, CryptoBox');
+        expect(utf8Decode(base64ToBytes(bytesToBase64(input)))).toBe('你好, CryptoBox');
     });
 
     it('Hex 往返', () => {

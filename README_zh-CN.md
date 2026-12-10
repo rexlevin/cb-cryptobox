@@ -1,4 +1,4 @@
-# Cryptobox
+# CryptoBox
 
 面向 Canbox 平台的本地编解码与加解密流水线工具。
 

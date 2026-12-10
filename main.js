@@ -161,7 +161,7 @@ function createWindow() {
         minWidth: 760,
         minHeight: 520,
         show: false,
-        title: 'Cryptobox',
+        title: 'CryptoBox',
         icon: path.join(__dirname, 'logo.png'),
         backgroundColor: '#f5f5f5',
         webPreferences: {
