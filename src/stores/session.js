@@ -266,7 +266,7 @@ export const useSessionStore = defineStore('session', {
                             params
                         };
                     }),
-                    anchors: tab.anchors || {}
+                    anchors: { ...(tab.anchors || {}) }
                 }))
             };
             try {
