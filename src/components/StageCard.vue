@@ -39,7 +39,9 @@ function onDisplay(payload) {
         <div class="stage-head">
             <span class="stage-index">{{ index + 1 }}</span>
             <span class="stage-name" @click="expanded = !expanded">{{ name }}</span>
-            <span class="stage-direction">{{ step.direction === 'inverse' ? '←' : '→' }}</span>
+            <span class="dir-badge" :class="{ inverse: step.direction === 'inverse' }">
+                {{ step.direction === 'inverse' ? t('picker.inverse') : t('picker.forward') }}
+            </span>
             <span class="spacer" />
             <NButton
                 quaternary
@@ -128,9 +130,17 @@ function onDisplay(payload) {
     color: var(--cb-text);
     cursor: pointer;
 }
-.stage-direction {
-    font-size: 12px;
-    color: var(--cb-text-tertiary);
+.dir-badge {
+    padding: 0 5px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 16px;
+    background: rgba(24, 160, 88, 0.14);
+    color: var(--cb-accent);
+}
+.dir-badge.inverse {
+    background: rgba(208, 48, 80, 0.12);
+    color: var(--cb-danger);
 }
 .spacer {
     flex: 1;

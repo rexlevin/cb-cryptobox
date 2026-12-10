@@ -44,6 +44,8 @@
         "closeTab": "Close current tab",
         "nextTab": "Next tab",
         "prevTab": "Previous tab",
+        "moveTabNext": "Move tab right",
+        "moveTabPrev": "Move tab left",
         "openOpPicker": "Open operation picker",
         "recomputeAll": "Recompute all",
         "copyOutput": "Copy output",

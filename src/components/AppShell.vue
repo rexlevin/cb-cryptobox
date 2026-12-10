@@ -41,6 +41,10 @@ function handleAction(action) {
         session.activateNext(1);
     } else if (action === 'prevTab') {
         session.activateNext(-1);
+    } else if (action === 'moveTabNext') {
+        session.moveActiveTab(1);
+    } else if (action === 'moveTabPrev') {
+        session.moveActiveTab(-1);
     } else if (action === 'openOpPicker') {
         ui.opPickerOpen = true;
     } else if (action === 'openSettings') {

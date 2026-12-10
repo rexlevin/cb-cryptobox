@@ -35,6 +35,10 @@
 | `Ctrl+W` | 关闭当前标签 |
 | `Ctrl+Tab` | 下一个标签 |
 | `Ctrl+Shift+Tab` | 上一个标签 |
+| `Ctrl+PageDown` | 下一个标签 |
+| `Ctrl+PageUp` | 上一个标签 |
+| `Ctrl+Shift+PageDown` | 当前标签后移 |
+| `Ctrl+Shift+PageUp` | 当前标签前移 |
 | `Ctrl+K` | 打开算子选择器 |
 | `Ctrl+Enter` | 从头重算 |
 | `Ctrl+Shift+C` | 复制输出 |

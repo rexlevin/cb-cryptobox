@@ -81,6 +81,14 @@ export const useSessionStore = defineStore('session', {
             this.activeTabId = this.tabs[next].id;
             this.scheduleSave();
         },
+        moveActiveTab(delta) {
+            const index = this.tabs.findIndex((tab) => tab.id === this.activeTabId);
+            const target = index + delta;
+            if (index === -1 || target < 0 || target >= this.tabs.length) return;
+            const [tab] = this.tabs.splice(index, 1);
+            this.tabs.splice(target, 0, tab);
+            this.scheduleSave();
+        },
         addStep(opId, direction) {
             const tab = this.activeTab;
             if (!tab) return;

@@ -44,6 +44,8 @@
         "closeTab": "关闭当前标签",
         "nextTab": "下一个标签",
         "prevTab": "上一个标签",
+        "moveTabNext": "当前标签后移",
+        "moveTabPrev": "当前标签前移",
         "openOpPicker": "打开算子选择器",
         "recomputeAll": "从头重算",
         "copyOutput": "复制输出",

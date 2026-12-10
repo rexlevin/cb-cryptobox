@@ -35,6 +35,10 @@ Each tab contains one input cell, an ordered list of steps, and one output cell 
 | `Ctrl+W` | Close current tab |
 | `Ctrl+Tab` | Next tab |
 | `Ctrl+Shift+Tab` | Previous tab |
+| `Ctrl+PageDown` | Next tab |
+| `Ctrl+PageUp` | Previous tab |
+| `Ctrl+Shift+PageDown` | Move current tab right |
+| `Ctrl+Shift+PageUp` | Move current tab left |
 | `Ctrl+K` | Open operation picker |
 | `Ctrl+Enter` | Recompute all |
 | `Ctrl+Shift+C` | Copy output |

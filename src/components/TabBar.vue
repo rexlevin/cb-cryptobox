@@ -42,26 +42,24 @@ function closeTab(tab) {
 <style scoped>
 .tab-bar {
     display: flex;
-    align-items: flex-end;
-    gap: 4px;
+    align-items: stretch;
     flex: none;
-    height: 34px;
-    padding: 4px 6px 0 6px;
+    height: 30px;
+    padding: 0;
     background: var(--cb-tab-bg);
     border-bottom: 1px solid var(--cb-border);
 }
 .tab-list {
     display: flex;
-    align-items: flex-end;
+    align-items: stretch;
     gap: 2px;
     flex: 1;
     min-width: 0;
-    height: 100%;
     overflow-x: auto;
     overflow-y: hidden;
 }
 .tab-list::-webkit-scrollbar {
-    height: 4px;
+    height: 3px;
 }
 .tab-item {
     position: relative;
@@ -70,9 +68,9 @@ function closeTab(tab) {
     gap: 4px;
     flex: none;
     max-width: 200px;
-    height: 29px;
-    padding: 0 6px 0 12px;
-    border: 1px solid var(--cb-border);
+    height: 100%;
+    padding: 0 6px 0 10px;
+    border: 1px solid transparent;
     border-bottom: none;
     border-radius: 4px 4px 0 0;
     color: var(--cb-text-secondary);
@@ -85,6 +83,7 @@ function closeTab(tab) {
 }
 .tab-item.active {
     background: var(--cb-bg);
+    border-color: var(--cb-border);
     color: var(--cb-text);
     font-weight: 600;
 }
@@ -130,12 +129,10 @@ function closeTab(tab) {
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 26px;
-    height: 26px;
-    margin-bottom: 2px;
+    width: 28px;
+    height: 100%;
     padding: 0;
     border: none;
-    border-radius: 4px;
     background: transparent;
     color: var(--cb-text-secondary);
     cursor: default;
