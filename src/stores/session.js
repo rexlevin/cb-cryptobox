@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { getOp, defaultParams, secretParamKeys } from '../core/ops/index.js';
 import { computeSegments, recomputeTab, recomputeAll as recomputeAllPipeline } from '../core/pipeline.js';
 import { runOp } from '../core/workerClient.js';
-import { base64ToBytes, bytesToBase64, parseByEncoding } from '../core/bytes.js';
+import { base64ToBytes, bytesToBase64, parseByEncoding, utf8Encode } from '../core/bytes.js';
 import { useSettingsStore } from './settings';
 
 const SESSION_VERSION = 1;
@@ -42,6 +42,7 @@ export const useSessionStore = defineStore('session', {
         activeTabId: null,
         ready: false,
         revisions: {},
+        recomputeTimers: {},
         saveTimer: null
     }),
     getters: {
@@ -156,13 +157,19 @@ export const useSessionStore = defineStore('session', {
             if (!tab) return;
             const cell = tab.cells[index];
             if (!cell) return;
-            const targetDisplay = display || cell.display;
+            let targetDisplay = display || cell.display;
             let bytes;
             try {
                 bytes = parseByEncoding(text, targetDisplay);
             } catch (error) {
-                cell.error = error.message;
-                return;
+                const looksLikePlainText = targetDisplay === 'base64' && /[^A-Za-z0-9+/=_\-\s]/.test(String(text));
+                if (looksLikePlainText) {
+                    targetDisplay = 'utf8';
+                    bytes = utf8Encode(String(text));
+                } else {
+                    cell.error = error.message;
+                    return;
+                }
             }
             if (bytes.length > MAX_INPUT_BYTES) {
                 cell.error = 'errors.inputTooLarge';
@@ -174,7 +181,7 @@ export const useSessionStore = defineStore('session', {
             cell.stale = false;
             cell.truncated = false;
             this.setAnchor(tab, index);
-            this.recompute(tab, index);
+            this.queueRecompute(tab, index);
             this.scheduleSave();
         },
         setCellDisplay(index, display) {
@@ -193,7 +200,20 @@ export const useSessionStore = defineStore('session', {
                 tab.anchors = { ...(tab.anchors || {}), [segment.start]: index };
             }
         },
+        clearRecomputeTimer(tabId) {
+            const timer = this.recomputeTimers[tabId];
+            if (timer) clearTimeout(timer);
+            delete this.recomputeTimers[tabId];
+        },
+        queueRecompute(tab, anchorIndex) {
+            this.clearRecomputeTimer(tab.id);
+            this.recomputeTimers[tab.id] = setTimeout(() => {
+                delete this.recomputeTimers[tab.id];
+                this.recompute(tab, anchorIndex);
+            }, 200);
+        },
         recompute(tab, anchorIndex) {
+            this.clearRecomputeTimer(tab.id);
             const revision = (this.revisions[tab.id] || 0) + 1;
             this.revisions[tab.id] = revision;
             recomputeTab(tab, anchorIndex, runOp).then((result) => {
@@ -206,6 +226,7 @@ export const useSessionStore = defineStore('session', {
             });
         },
         runRecomputeAll(tab) {
+            this.clearRecomputeTimer(tab.id);
             const revision = (this.revisions[tab.id] || 0) + 1;
             this.revisions[tab.id] = revision;
             recomputeAllPipeline(tab, runOp).then((result) => {

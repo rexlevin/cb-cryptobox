@@ -17,8 +17,7 @@ const message = useMessage();
 
 const text = ref('');
 const display = ref('utf8');
-let localEdit = false;
-let timer = null;
+const focused = ref(false);
 
 const displayOptions = [
     { label: 'UTF-8', value: 'utf8' },
@@ -34,22 +33,22 @@ const errorText = computed(() => {
 watch(
     () => [props.cell.data, props.cell.display],
     () => {
-        if (localEdit) return;
         display.value = props.cell.display;
-        text.value = formatByEncoding(props.cell.data, props.cell.display);
+        if (focused.value) return;
+        const next = formatByEncoding(props.cell.data, props.cell.display);
+        if (next !== text.value) text.value = next;
     },
     { immediate: true }
 );
 
 function onInput(value) {
     text.value = value;
-    localEdit = true;
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(() => {
-        timer = null;
-        emit('edit', { index: props.index, text: text.value, display: display.value });
-        localEdit = false;
-    }, 200);
+    emit('edit', { index: props.index, text: value, display: display.value });
+}
+
+function onBlur() {
+    focused.value = false;
+    text.value = formatByEncoding(props.cell.data, props.cell.display);
 }
 
 function onDisplayChange(value) {
@@ -108,6 +107,8 @@ function clear() {
             :bordered="false"
             :autosize="{ minRows: 3, maxRows: 12 }"
             class="cell-text"
+            @focus="focused = true"
+            @blur="onBlur"
             @update:value="onInput"
         />
         <div class="cell-foot">

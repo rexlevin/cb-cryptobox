@@ -90,7 +90,6 @@ export async function recomputeTab(tab, anchorIndex, runOp) {
             cells[i].data = output;
             cells[i].error = null;
             cells[i].stale = false;
-            updateDisplay(cells[i]);
         } catch (error) {
             cells[i].error = error.message;
             for (let j = segment.start; j <= i; j++) {
