@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { NButton, NCollapseTransition, NIcon, NSwitch } from 'naive-ui';
 import { ChevronDown, ChevronUp, TrashCan } from '@vicons/carbon';
 import { useI18n } from 'vue-i18n';
-import { getOp } from '../core/ops/index.js';
+import { getOp, localized } from '../core/ops/index.js';
 import { useSessionStore } from '../stores/session';
 import ParamForm from './ParamForm.vue';
 import CellEditor from './CellEditor.vue';
@@ -22,7 +22,7 @@ const expanded = ref(true);
 const op = computed(() => getOp(props.step.opId));
 const name = computed(() => {
     const names = props.step.direction === 'inverse' ? op.value.names.inverse : op.value.names.forward;
-    return names[locale.value] || names.en;
+    return localized(names, locale.value);
 });
 
 function onEdit(payload) {

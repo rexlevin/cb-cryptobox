@@ -36,6 +36,12 @@ export function listOps() {
     return ALL_OPS;
 }
 
+export function localized(value, locale) {
+    if (!value) return '';
+    const lang = String(locale || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    return value[lang] || value.en || '';
+}
+
 export function listVariants(locale) {
     const result = [];
     for (const op of ALL_OPS) {
@@ -44,8 +50,8 @@ export function listVariants(locale) {
             opId: op.id,
             direction: 'forward',
             category: op.category,
-            name: op.names.forward[locale],
-            description: op.description[locale]
+            name: localized(op.names.forward, locale),
+            description: localized(op.description, locale)
         });
         if (op.reversible) {
             result.push({
@@ -53,8 +59,8 @@ export function listVariants(locale) {
                 opId: op.id,
                 direction: 'inverse',
                 category: op.category,
-                name: op.names.inverse[locale],
-                description: op.description[locale]
+                name: localized(op.names.inverse, locale),
+                description: localized(op.description, locale)
             });
         }
     }

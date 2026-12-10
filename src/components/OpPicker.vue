@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { NInput, NModal, NTag } from 'naive-ui';
 import { useI18n } from 'vue-i18n';
-import { CATEGORIES, listVariants } from '../core/ops/index.js';
+import { CATEGORIES, listVariants, localized } from '../core/ops/index.js';
 
 const props = defineProps({ show: { type: Boolean, default: false } });
 const emit = defineEmits(['update:show', 'select']);
@@ -26,7 +26,7 @@ const filtered = computed(() => {
 
 function categoryName(id) {
     const category = CATEGORIES.find((item) => item.id === id);
-    return category ? (category.name[locale.value] || category.name.en) : id;
+    return category ? localized(category.name, locale.value) : id;
 }
 
 function close() {

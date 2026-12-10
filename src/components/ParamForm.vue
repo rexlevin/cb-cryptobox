@@ -1,5 +1,6 @@
 <script setup>
 import { NInput, NInputNumber, NSelect, NSwitch } from 'naive-ui';
+import { localized } from '../core/ops/index.js';
 
 const props = defineProps({
     schema: { type: Array, required: true },
@@ -14,30 +15,34 @@ function update(key, value) {
 
 function selectOptions(param) {
     return param.options.map((option) => ({
-        label: option.label[props.locale] || option.label.en,
+        label: localized(option.label, props.locale),
         value: option.value
     }));
+}
+
+function placeholderOf(param) {
+    return param.placeholder ? localized(param.placeholder, props.locale) : '';
 }
 </script>
 
 <template>
     <div class="param-form">
         <div v-for="param in schema" :key="param.key" class="param-row">
-            <label class="param-label">{{ param.label[locale] || param.label.en }}</label>
+            <label class="param-label">{{ localized(param.label, locale) }}</label>
             <div class="param-control">
                 <NInput
                     v-if="param.type === 'text'"
                     :value="modelValue[param.key]"
                     :type="param.secret ? 'password' : 'text'"
                     :show-password-on="param.secret ? 'click' : undefined"
-                    :placeholder="param.placeholder ? (param.placeholder[locale] || param.placeholder.en) : ''"
+                    :placeholder="placeholderOf(param)"
                     @update:value="update(param.key, $event)"
                 />
                 <NInput
                     v-else-if="param.type === 'textarea'"
                     type="textarea"
                     :value="modelValue[param.key]"
-                    :placeholder="param.placeholder ? (param.placeholder[locale] || param.placeholder.en) : ''"
+                    :placeholder="placeholderOf(param)"
                     @update:value="update(param.key, $event)"
                 />
                 <NSelect
