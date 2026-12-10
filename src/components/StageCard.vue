@@ -117,12 +117,13 @@ function onDisplay(payload) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 3px;
-    background: var(--cb-bg-sunken);
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--cb-accent);
+    color: #ffffff;
     font-size: 11px;
-    color: var(--cb-text-secondary);
+    font-weight: 700;
 }
 .stage-name {
     font-size: 13px;

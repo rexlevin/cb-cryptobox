@@ -37,7 +37,8 @@
         "saveSecretsHint": "When disabled, secrets stay in this session and are not written to local storage",
         "shortcuts": "Shortcuts",
         "about": "About",
-        "version": "Version"
+        "version": "Version",
+        "repository": "Repository"
     },
     "shortcuts": {
         "newTab": "New tab",

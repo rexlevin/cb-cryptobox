@@ -34,6 +34,11 @@ const shortcuts = [
 ];
 
 const version = window.api.getVersion();
+const repositoryUrl = 'https://github.com/rexlevin/cb-cryptobox';
+
+function openRepository() {
+    window.api.openExternal(repositoryUrl);
+}
 </script>
 
 <template>
@@ -41,7 +46,7 @@ const version = window.api.getVersion();
         :show="show"
         preset="card"
         :title="t('settings.title')"
-        style="width: 640px"
+        style="width: 640px; max-height: 90vh"
         @update:show="emit('update:show', $event)"
     >
         <div class="settings-body">
@@ -81,6 +86,10 @@ const version = window.api.getVersion();
                 <span class="settings-label">CryptoBox</span>
                 <span>{{ t('settings.version') }} {{ version }}</span>
             </div>
+            <div class="settings-row">
+                <span class="settings-label">{{ t('settings.repository') }}</span>
+                <a class="repo-link" :href="repositoryUrl" @click.prevent="openRepository">{{ repositoryUrl }}</a>
+            </div>
         </div>
     </NModal>
 </template>
@@ -90,6 +99,17 @@ const version = window.api.getVersion();
     display: flex;
     flex-direction: column;
     gap: 14px;
+    max-height: 68vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+.repo-link {
+    color: var(--cb-accent);
+    text-decoration: none;
+    word-break: break-all;
+}
+.repo-link:hover {
+    text-decoration: underline;
 }
 .settings-row {
     display: flex;

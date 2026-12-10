@@ -37,7 +37,8 @@
         "saveSecretsHint": "关闭后，密钥只保留在当前会话，不写入本地存储",
         "shortcuts": "快捷键",
         "about": "关于",
-        "version": "版本"
+        "version": "版本",
+        "repository": "工程地址"
     },
     "shortcuts": {
         "newTab": "新建标签",
