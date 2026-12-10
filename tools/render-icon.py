@@ -1,8 +1,11 @@
+from pathlib import Path
+
 from PIL import Image, ImageDraw
 
 BG = (20, 26, 34, 255)
 GREEN = (15, 220, 120, 255)
 WHITE = (255, 255, 255, 255)
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def render(size, path):
@@ -35,5 +38,5 @@ def render(size, path):
 
 
 for icon_size in (48, 128, 256, 512):
-    render(icon_size, f'/depot/cargo/cb-cryptobox/icons/{icon_size}.png')
-render(512, '/depot/cargo/cb-cryptobox/logo.png')
+    render(icon_size, str(ROOT / 'icons' / f'{icon_size}.png'))
+render(512, str(ROOT / 'logo.png'))
