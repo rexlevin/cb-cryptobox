@@ -81,7 +81,7 @@ function placeholderOf(param) {
 .param-label {
     align-self: center;
     font-size: 12px;
-    color: #777;
+    color: var(--cb-text-secondary);
 }
 .param-control {
     min-width: 0;

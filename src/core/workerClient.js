@@ -36,12 +36,18 @@ export function runOp(opId, direction, params, input) {
         }
         const id = ++sequence;
         const copy = input.slice();
+        let plainParams;
+        try {
+            plainParams = JSON.parse(JSON.stringify(params || {}));
+        } catch (error) {
+            plainParams = {};
+        }
         pending.set(id, { resolve, reject });
         current.postMessage({
             id,
             opId,
             direction,
-            params,
+            params: plainParams,
             input: copy.buffer
         }, [copy.buffer]);
     });

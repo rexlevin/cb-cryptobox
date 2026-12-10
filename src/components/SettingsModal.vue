@@ -96,7 +96,7 @@ const version = window.api.getVersion();
     width: 110px;
     flex: none;
     font-size: 13px;
-    color: #777;
+    color: var(--cb-text-secondary);
 }
 .settings-inline {
     display: flex;
@@ -105,7 +105,7 @@ const version = window.api.getVersion();
 }
 .settings-hint {
     font-size: 12px;
-    color: #888;
+    color: var(--cb-text-tertiary);
 }
 .settings-section-title {
     margin-top: 6px;
@@ -122,6 +122,6 @@ const version = window.api.getVersion();
     align-items: center;
     gap: 10px;
     font-size: 12px;
-    color: #666;
+    color: var(--cb-text-secondary);
 }
 </style>

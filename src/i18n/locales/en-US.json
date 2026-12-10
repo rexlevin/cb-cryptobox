@@ -56,7 +56,9 @@
     "picker": {
         "title": "Add Step",
         "placeholder": "Search operations",
-        "noResult": "No matching operations"
+        "noResult": "No matching operations",
+        "forward": "Forward",
+        "inverse": "Reverse"
     },
     "common": {
         "copySuccess": "Copied",

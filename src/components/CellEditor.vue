@@ -88,22 +88,24 @@ function clear() {
                 size="tiny"
                 :value="display"
                 :options="displayOptions"
-                style="width: 96px"
+                :consistent-menu-width="false"
+                style="width: 88px"
                 @update:value="onDisplayChange"
             />
-            <NButton quaternary circle size="tiny" :title="t('pipeline.copy')" @click="copy">
+            <NButton quaternary size="tiny" :title="t('pipeline.copy')" @click="copy">
                 <template #icon><NIcon :component="Copy" /></template>
             </NButton>
-            <NButton quaternary circle size="tiny" :title="t('pipeline.paste')" @click="paste">
+            <NButton quaternary size="tiny" :title="t('pipeline.paste')" @click="paste">
                 <template #icon><NIcon :component="Paste" /></template>
             </NButton>
-            <NButton quaternary circle size="tiny" :title="t('pipeline.clear')" @click="clear">
+            <NButton quaternary size="tiny" :title="t('pipeline.clear')" @click="clear">
                 <template #icon><NIcon :component="Renew" /></template>
             </NButton>
         </div>
         <NInput
             :value="text"
             type="textarea"
+            :bordered="false"
             :autosize="{ minRows: 3, maxRows: 12 }"
             class="cell-text"
             @update:value="onInput"
@@ -117,13 +119,13 @@ function clear() {
 
 <style scoped>
 .cell-editor {
-    border: 1px solid rgba(128, 128, 128, 0.25);
-    border-radius: 8px;
-    padding: 8px 10px;
-    background: rgba(128, 128, 128, 0.04);
+    border: 1px solid var(--cb-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    background: var(--cb-bg-input);
 }
 .cell-editor.output {
-    border-color: rgba(128, 128, 128, 0.35);
+    background: var(--cb-bg-elevated);
 }
 .cell-editor.stale {
     border-style: dashed;
@@ -132,45 +134,53 @@ function clear() {
     display: flex;
     align-items: center;
     gap: 4px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 .cell-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: #666;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--cb-text-secondary);
 }
 .spacer {
     flex: 1;
 }
 .badge {
     font-size: 11px;
-    line-height: 18px;
-    padding: 0 6px;
-    border-radius: 999px;
+    line-height: 16px;
+    padding: 0 5px;
+    border-radius: 3px;
 }
 .badge.stale {
-    background: rgba(128, 128, 128, 0.16);
-    color: #777;
+    background: var(--cb-bg-sunken);
+    color: var(--cb-text-tertiary);
 }
 .badge.warning {
     background: rgba(239, 170, 23, 0.16);
     color: #9a6700;
+}
+.cell-text :deep(textarea) {
+    padding: 0;
+    background: transparent;
+    font-family: var(--cb-mono);
+    font-size: 13px;
+    line-height: 19px;
+    color: var(--cb-text);
+}
+.cell-text :deep(.n-input__border),
+.cell-text :deep(.n-input__state-border) {
+    display: none;
 }
 .cell-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 6px;
+    margin-top: 4px;
     font-size: 11px;
-    color: #888;
+    color: var(--cb-text-tertiary);
 }
 .error {
-    color: #d03050;
-}
-.cell-text :deep(textarea) {
-    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 13px;
-    line-height: 20px;
+    color: var(--cb-danger);
 }
 </style>

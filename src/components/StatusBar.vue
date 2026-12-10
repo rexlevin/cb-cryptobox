@@ -37,15 +37,17 @@ const zoomPercent = computed(() => Math.round(ui.zoom * 100));
     align-items: center;
     gap: 14px;
     flex: none;
-    padding: 5px 12px;
-    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    height: 24px;
+    padding: 0 12px;
+    border-top: 1px solid var(--cb-border);
+    background: var(--cb-tab-bg);
     font-size: 11px;
-    color: #888;
+    color: var(--cb-text-tertiary);
 }
 .spacer {
     flex: 1;
 }
 .error {
-    color: #d03050;
+    color: var(--cb-danger);
 }
 </style>

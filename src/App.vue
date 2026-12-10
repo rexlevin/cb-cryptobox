@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watchEffect } from 'vue';
 import {
     NConfigProvider,
     NDialogProvider,
@@ -22,6 +22,10 @@ const isDark = computed(() => settings.theme === 'dark' || (settings.theme === '
 const theme = computed(() => (isDark.value ? darkTheme : null));
 const naiveLocale = computed(() => (settings.locale === 'zh-CN' ? zhCN : enUS));
 const naiveDateLocale = computed(() => (settings.locale === 'zh-CN' ? dateZhCN : dateEnUS));
+
+watchEffect(() => {
+    document.documentElement.classList.toggle('cb-dark', isDark.value);
+});
 
 onMounted(async () => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');

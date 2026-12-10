@@ -56,7 +56,9 @@
     "picker": {
         "title": "添加步骤",
         "placeholder": "搜索算子",
-        "noResult": "没有匹配的算子"
+        "noResult": "没有匹配的算子",
+        "forward": "正向",
+        "inverse": "反向"
     },
     "common": {
         "copySuccess": "已复制",

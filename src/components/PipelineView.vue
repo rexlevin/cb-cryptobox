@@ -64,34 +64,39 @@ function onDisplay(payload) {
 
 <style scoped>
 .pipeline-view {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     min-height: 0;
     overflow: hidden;
 }
 .pipeline-scroll {
-    height: 100%;
-    padding: 16px 20px 24px;
+    flex: 1;
+    min-height: 0;
+    padding: 12px 16px 18px;
     overflow-y: auto;
 }
 .pipeline-empty {
-    margin: 14px 0;
-    padding: 18px 0;
-    border: 1px dashed rgba(128, 128, 128, 0.3);
-    border-radius: 8px;
+    margin: 12px 0;
+    padding: 16px 0;
+    border: 1px dashed var(--cb-border-strong);
+    border-radius: 4px;
 }
 .stage-wrap {
-    margin-top: 8px;
+    margin-top: 6px;
 }
 .stage-arrow {
-    height: 22px;
-    line-height: 22px;
+    height: 18px;
+    line-height: 18px;
     text-align: center;
-    color: #999;
-    font-size: 14px;
+    color: var(--cb-text-tertiary);
+    font-size: 12px;
 }
 .pipeline-actions {
     display: flex;
-    gap: 10px;
-    margin-top: 16px;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cb-border);
 }
 </style>

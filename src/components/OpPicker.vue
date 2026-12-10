@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
-import { NInput, NModal, NTag } from 'naive-ui';
+import { NInput, NModal } from 'naive-ui';
 import { useI18n } from 'vue-i18n';
 import { CATEGORIES, listVariants, localized } from '../core/ops/index.js';
 
@@ -105,7 +105,10 @@ watch(filtered, () => {
             >
                 <div class="picker-main">
                     <span class="picker-name">{{ item.name }}</span>
-                    <NTag size="tiny" :bordered="false">{{ categoryName(item.category) }}</NTag>
+                    <span class="dir-badge" :class="{ inverse: item.direction === 'inverse' }">
+                        {{ item.direction === 'inverse' ? t('picker.inverse') : t('picker.forward') }}
+                    </span>
+                    <span class="cat-badge">{{ categoryName(item.category) }}</span>
                 </div>
                 <div class="picker-desc">{{ item.description }}</div>
             </div>
@@ -121,12 +124,12 @@ watch(filtered, () => {
     overflow-y: auto;
 }
 .picker-item {
-    padding: 8px 10px;
-    border-radius: 8px;
-    cursor: pointer;
+    padding: 7px 9px;
+    border-radius: 4px;
+    cursor: default;
 }
 .picker-item.active {
-    background: rgba(128, 128, 128, 0.12);
+    background: var(--cb-bg-sunken);
 }
 .picker-main {
     display: flex;
@@ -136,15 +139,35 @@ watch(filtered, () => {
 .picker-name {
     font-size: 13px;
     font-weight: 500;
+    color: var(--cb-text);
+}
+.dir-badge,
+.cat-badge {
+    padding: 0 5px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 16px;
+}
+.dir-badge {
+    background: rgba(24, 160, 88, 0.14);
+    color: var(--cb-accent);
+}
+.dir-badge.inverse {
+    background: rgba(208, 48, 80, 0.12);
+    color: var(--cb-danger);
+}
+.cat-badge {
+    background: var(--cb-bg-sunken);
+    color: var(--cb-text-tertiary);
 }
 .picker-desc {
     margin-top: 2px;
     font-size: 12px;
-    color: #888;
+    color: var(--cb-text-tertiary);
 }
 .picker-empty {
     padding: 24px 0;
     text-align: center;
-    color: #888;
+    color: var(--cb-text-tertiary);
 }
 </style>

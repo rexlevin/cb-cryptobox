@@ -98,10 +98,10 @@ function onDisplay(payload) {
 
 <style scoped>
 .stage-card {
-    border: 1px solid rgba(128, 128, 128, 0.25);
-    border-radius: 10px;
-    padding: 10px 12px;
-    background: transparent;
+    border: 1px solid var(--cb-border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    background: var(--cb-bg-elevated);
 }
 .stage-card.disabled .stage-head {
     opacity: 0.55;
@@ -115,21 +115,22 @@ function onDisplay(payload) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 999px;
-    background: rgba(128, 128, 128, 0.14);
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--cb-bg-sunken);
     font-size: 11px;
-    color: #666;
+    color: var(--cb-text-secondary);
 }
 .stage-name {
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--cb-text);
     cursor: pointer;
 }
 .stage-direction {
     font-size: 12px;
-    color: #888;
+    color: var(--cb-text-tertiary);
 }
 .spacer {
     flex: 1;
